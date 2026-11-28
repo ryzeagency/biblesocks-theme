@@ -101,7 +101,10 @@ save more**, matching BOM Socks' `dev` branch:
 - Phones, product pages: the bundle takes over the screen while it's open. The picker
   jumps to just under the header and the page locks there, so only the list of socks
   scrolls. The list fills the space down to the docked pack, and "Back to product photos"
-  is the only way out (it unlocks the page). The list is always sized to the *folded*
+  is the only way out (it unlocks the page). The list always fills the screen down to the
+  pack, even for a filter with only a few socks, and the buy column's blocks after the
+  bundle (description, size chart, sales points, Redo) step aside while it's open, as the
+  ones above it do, so the product page never shows through. The list is always sized to the *folded*
   pack, so when the pack opens to show a new sock it slides over the bottom of the list
   instead of shrinking it, and folds away again on the next scroll. Not the bundle page
   section or the build-your-own page, where the picker is the page.

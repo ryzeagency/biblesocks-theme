@@ -208,10 +208,20 @@
       Phones skip the Klaviyo 10% off teaser and the Redo chat bubble, which cover the page.
       Everywhere, both step aside while a drawer (cart, menu, filters) or the quick view is open,
       so they never sit on its buttons. Phone product pages are tightened up too.
+
+      The Klaviyo teaser is made invisible and untappable rather than display: none. Closing
+      a Klaviyo popup animates it into the teaser, and with the teaser removed from the page
+      that animation never finished, so Klaviyo never released its scroll lock and phones
+      could not scroll after closing the popup.
     {%- endcomment -%}
     <style>
       @media only screen and (max-width: 768px) {
-        [class*="kl-teaser-"],
+        [class*="kl-teaser-"] {
+          visibility: hidden !important;
+          opacity: 0 !important;
+          pointer-events: none !important;
+        }
+
         #redo-chat-widget {
           display: none !important;
         }
@@ -236,8 +246,15 @@
         }
       }
 
-      html.js-drawer-open :is([class*="kl-teaser-"], #redo-chat-widget),
-      html.modal-open :is([class*="kl-teaser-"], #redo-chat-widget) {
+      html.js-drawer-open [class*="kl-teaser-"],
+      html.modal-open [class*="kl-teaser-"] {
+        visibility: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+      }
+
+      html.js-drawer-open #redo-chat-widget,
+      html.modal-open #redo-chat-widget {
         display: none !important;
       }
     </style>

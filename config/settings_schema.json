@@ -883,13 +883,6 @@
         "info": "Socks in the cart, then the code that many earns. Write \"automatic\" instead of a code (e.g. 9:automatic) where a Shopify automatic discount takes over: from that many socks the pack code comes off. When a sock is added from the cart page or drawer suggestions, the cart moves onto the right code. A code the shopper typed in themselves is never replaced."
       },
       {
-        "type": "text",
-        "id": "cart_hidden_discounts",
-        "label": "Discount names hidden on cart lines",
-        "default": "BUY6GET3FREE",
-        "info": "Comma-separated. A discount whose name contains any of these (spaces and capitals ignored) is not written under the item in the cart drawer or on the cart page. The item still shows its crossed-out price and what it costs now. Leave empty to show every discount."
-      },
-      {
         "type": "header",
         "content": "Pack progress bar (cart drawer)"
       },

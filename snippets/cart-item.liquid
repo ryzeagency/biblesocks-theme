@@ -103,9 +103,9 @@
             some discounts' names off the line (the buy 6, get 3 free one); the
             crossed-out price above still shows the saving.
           {%- endcomment -%}
-          {%- assign hidden_discounts = settings.cart_hidden_discounts | downcase | split: ',' -%}
+          {%- assign hidden_discounts = settings.cart_hidden_discounts | downcase | remove: ' ' | split: ',' -%}
           {%- for discount_allocation in product.line_level_discount_allocations -%}
-            {%- assign discount_title = discount_allocation.discount_application.title | downcase -%}
+            {%- assign discount_title = discount_allocation.discount_application.title | downcase | remove: ' ' -%}
             {%- assign hide_discount = false -%}
             {%- for hidden in hidden_discounts -%}
               {%- assign hidden_name = hidden | strip -%}

@@ -216,7 +216,7 @@ price matches checkout.
 In the cart drawer and on the cart page, the free socks show their crossed-out price
 and $0.00, but the discount's name ("Buy 6 Get 3 Free (−$…)") is not written under them.
 **Theme settings → Cart → Discount names hidden on cart lines** lists the names to keep
-off the lines (default "buy 6, 3 free"; any part of the name, any capitals). Empty it to
+off the lines (default "BUY6GET3FREE"; any part of the name, spaces and capitals ignored). Empty it to
 show the name again.
 ## Collection filter tabs
 

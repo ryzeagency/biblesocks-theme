@@ -886,8 +886,8 @@
         "type": "text",
         "id": "cart_hidden_discounts",
         "label": "Discount names hidden on cart lines",
-        "default": "buy 6, 3 free",
-        "info": "Comma-separated. A discount whose name contains any of these (any capitals) is not written under the item in the cart drawer or on the cart page. The item still shows its crossed-out price and what it costs now. Leave empty to show every discount."
+        "default": "BUY6GET3FREE",
+        "info": "Comma-separated. A discount whose name contains any of these (spaces and capitals ignored) is not written under the item in the cart drawer or on the cart page. The item still shows its crossed-out price and what it costs now. Leave empty to show every discount."
       },
       {
         "type": "header",

@@ -192,8 +192,9 @@ folded. Closing puts the picker and the pack back on the page, with the pack as 
 ## Discounts
 
 The 10/15/20% pack discounts are Shopify automatic discounts (BIBLESOCKSMIXANDMATCH10/15/20),
-so the tiers' code fields are empty in both product templates. **Theme settings → Cart →
-Pack discount codes** still lists the old codes. The popup
+so the tiers' code fields are empty in both product templates, and **Theme settings → Cart →
+Pack discount codes** is empty too. The cart shows Shopify's own pricing: the theme does
+not add, swap or take off discount codes there. The popup
 before the pack goes in (**Cart popup**) is switched off for now.
 
 ## 9 socks: 3 free (automatic discount)
@@ -206,9 +207,8 @@ free"; the bar fills toward 9, with a dot and a small truck at 5, where free shi
 starts (dark once reached). At 9 socks or more the pack tags its 3 cheapest socks Free, prices
 itself to match, pops up "3 socks free unlocked!", and adds itself without a code: if a
 10/15/20% pack code is on the cart it comes off, so it does not stand in the automatic
-discount's way. A code the shopper typed in is left alone. The cart page and drawer do
-the same when their suggestions take the cart to 9 (`9:automatic` in **Theme settings →
-Cart → Pack discount codes**).
+discount's way. A code the shopper typed in is left alone. The cart page and drawer leave
+discounts to Shopify.
 
 The automatic discount should make the cheapest socks the free ones, so the pack's
 price matches checkout.
@@ -330,7 +330,8 @@ pack as boxes, the cart subtotal and **View cart**, which opens the drawer.
 
 ## Pack codes in the cart
 
-**Theme settings → Cart → Pack discount codes** (`2:CODE, 3:CODE, 4:CODE`). When a sock
+Switched off: **Theme settings → Cart → Pack discount codes** is empty, because the pack
+discounts are automatic. Filled in (`2:CODE, 3:CODE, 4:CODE`), when a sock
 is added from the cart page or drawer suggestions, the cart moves onto the code its new
 size earns, e.g. a 3-pack plus one more moves from 15% to 20%. A code the shopper typed
 in themselves is never replaced. Keep these in step with the codes on the Sock bundle

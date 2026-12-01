@@ -40,7 +40,11 @@ if (!customElements.get('collection-pack-bar')) {
         this.querySelector('[data-pack-bar-view]')?.addEventListener('click', (event) => {
           if (window.theme?.settings?.cartType === 'page' || !document.getElementById('CartDrawer')) return;
           event.preventDefault();
-          document.dispatchEvent(new CustomEvent('cart:open'));
+          // Impulse's drawer starts listening for "click outside closes me" the
+          // moment it opens, so opening it during this click let the same click
+          // reach the window and close it again straight away. Open it once the
+          // click is over.
+          setTimeout(() => document.dispatchEvent(new CustomEvent('cart:open')));
         });
 
         this.schedule = this.schedule.bind(this);

@@ -212,6 +212,12 @@ Cart → Pack discount codes**).
 
 The automatic discount should make the cheapest socks the free ones, so the pack's
 price matches checkout.
+
+In the cart drawer and on the cart page, the free socks show their crossed-out price
+and $0.00, but the discount's name ("Buy 6 Get 3 Free (−$…)") is not written under them.
+**Theme settings → Cart → Discount names hidden on cart lines** lists the names to keep
+off the lines (default "buy 6, 3 free"; any part of the name, any capitals). Empty it to
+show the name again.
 ## Collection filter tabs
 
 Above "Pick your socks" sits a strip of collection tabs (**Sock bundle → Collection

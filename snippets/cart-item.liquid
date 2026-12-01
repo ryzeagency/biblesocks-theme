@@ -87,13 +87,10 @@
           <small class="cart__price cart__price--strikethrough">
             {{ product.original_price | money }}
           </small>
-          {%- comment -%} A free sock shows its crossed-out price and the discount's name, not $0.00. {%- endcomment -%}
-          {%- if product.final_price > 0 -%}
-            <span class="visually-hidden">{{ 'products.general.sale_price' | t }}</span>
-            <span class="cart__price cart__discount">
-              {{ product.final_price | money }}
-            </span>
-          {%- endif -%}
+          <span class="visually-hidden">{{ 'products.general.sale_price' | t }}</span>
+          <span class="cart__price cart__discount">
+            {{ product.final_price | money }}
+          </span>
         {% else %}
           <span class="cart__price">
             {{ product.original_price | money }}
@@ -102,7 +99,7 @@
 
         {%- if product.line_level_discount_allocations != blank -%}
           {%- for discount_allocation in product.line_level_discount_allocations -%}
-            <small class="cart__discount">{{ discount_allocation.discount_application.title }}</small>
+            <small class="cart__discount">{{ discount_allocation.discount_application.title }} (-{{ discount_allocation.amount | money }})</small>
           {%- endfor -%}
         {%- endif -%}
 

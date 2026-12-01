@@ -13184,8 +13184,15 @@ main [class*="bundle"] .price {
   min-width: 0;
 }
 
-.cart__item .cart__discount {
+/* Only the discount's name may break; the price beside it (which also carries
+   .cart__discount) stays on one line, so "$0.00" never splits. */
+.cart__item small.cart__discount {
+  display: block;
   overflow-wrap: anywhere;
+}
+
+.cart__item .cart__price {
+  white-space: nowrap;
 }
 
 @media only screen and (max-width: 768px) {

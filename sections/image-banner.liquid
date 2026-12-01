@@ -4,6 +4,13 @@
   their own shape, never cropped. Without a phone version the desktop one is
   used on phones too.
 
+  Theme file images: a picture can also come from the theme's assets folder
+  ("Desktop/Mobile image, theme file"), e.g. christmas-2026-buy6get3-desktop.jpg.
+  When set, these take over from the uploaded images, so a campaign banner can
+  ship with the code and the uploaded images stay as the fallback. They are
+  served as is (no resizing), so keep them web-sized, and give each one's
+  size ("1920x800") so the page keeps its space while it loads.
+
   Videos are kept off the critical path so they don't slow the page:
   - The picture is always rendered first, as the video's poster. It is what
     the browser paints first (and counts as the LCP), and it is all a shopper
@@ -88,6 +95,20 @@
     assign has_video = true
   endif
 
+  comment
+    Theme file images, when set, win over the uploaded ones.
+  endcomment
+  assign d_asset = section.settings.image_asset | strip
+  assign m_asset = section.settings.mobile_image_asset | strip
+  if m_asset == blank
+    assign m_asset = d_asset
+  endif
+  assign d_asset_size = section.settings.image_asset_size | downcase | split: 'x'
+  assign m_asset_size = section.settings.mobile_image_asset_size | downcase | split: 'x'
+  if section.settings.mobile_image_asset == blank
+    assign m_asset_size = d_asset_size
+  endif
+
   assign link = section.settings.link
   assign alt = section.settings.alt | default: desktop_image.alt
   if section.index <= 2
@@ -167,7 +188,22 @@
         >
       {%- endif -%}
 
-      {%- if desktop_image != blank -%}
+      {%- if d_asset != blank -%}
+        <picture>
+          <source
+            media="(max-width: 749px)"
+            srcset="{{ m_asset | asset_url }}"
+            {% if m_asset_size.size == 2 %}width="{{ m_asset_size[0] | strip }}" height="{{ m_asset_size[1] | strip }}"{% endif %}
+          >
+          <img
+            src="{{ d_asset | asset_url }}"
+            alt="{{ section.settings.alt | escape }}"
+            {% if d_asset_size.size == 2 %}width="{{ d_asset_size[0] | strip }}" height="{{ d_asset_size[1] | strip }}"{% endif %}
+            loading="{{ loading }}"
+            fetchpriority="{{ priority }}"
+          >
+        </picture>
+      {%- elsif desktop_image != blank -%}
         <picture>
           <source
             media="(max-width: 749px)"
@@ -239,6 +275,35 @@
       "id": "mobile_image",
       "label": "Mobile image",
       "info": "Shown on screens 749 px wide and smaller. Leave empty to use the desktop image. Square or tall art works best, e.g. 1080 × 1080 px. With a mobile video, this is the still shown before the video plays."
+    },
+    {
+      "type": "header",
+      "content": "Theme file images (optional)"
+    },
+    {
+      "type": "text",
+      "id": "image_asset",
+      "label": "Desktop image, theme file",
+      "info": "A file in the theme's assets folder, e.g. christmas-2026-buy6get3-desktop.jpg. Takes over from the images above. Leave empty to use them."
+    },
+    {
+      "type": "text",
+      "id": "image_asset_size",
+      "label": "Desktop theme file size",
+      "placeholder": "1920x800",
+      "info": "Width x height in pixels, so the page keeps the banner's space while it loads."
+    },
+    {
+      "type": "text",
+      "id": "mobile_image_asset",
+      "label": "Mobile image, theme file",
+      "info": "Shown on screens 749 px wide and smaller. Leave empty to use the desktop theme file."
+    },
+    {
+      "type": "text",
+      "id": "mobile_image_asset_size",
+      "label": "Mobile theme file size",
+      "placeholder": "1080x1350"
     },
     {
       "type": "header",

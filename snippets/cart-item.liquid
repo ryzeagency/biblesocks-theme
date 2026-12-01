@@ -97,12 +97,6 @@
           </span>
         {% endif %}
 
-        {%- if product.line_level_discount_allocations != blank -%}
-          {%- for discount_allocation in product.line_level_discount_allocations -%}
-            <small class="cart__discount">{{ discount_allocation.discount_application.title }}</small>
-          {%- endfor -%}
-        {%- endif -%}
-
         {%- if product.unit_price_measurement -%}
           {%- capture unit_price_base_unit -%}
             <span class="unit-price-base">
@@ -119,5 +113,17 @@
         {%- endif -%}
       </div>
     </div>
+    {%- comment -%}
+      The discounts' names get a line of their own under the quantity and price,
+      the item's full width, so a long code (BIBLESOCKSMIXANDMATCH20) is not
+      squeezed into the narrow price column and broken mid-word.
+    {%- endcomment -%}
+    {%- if product.line_level_discount_allocations != blank -%}
+      <div class="cart__item-discounts text-right">
+        {%- for discount_allocation in product.line_level_discount_allocations -%}
+          <small class="cart__discount">{{ discount_allocation.discount_application.title }}</small>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
   </div>
 </div>

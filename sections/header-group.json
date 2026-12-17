@@ -14,35 +14,19 @@
     "christmas_delivery_bar": {
       "type": "christmas-delivery-bar",
       "blocks": {
-        "cutoff_ground": {
-          "type": "cutoff",
+        "message_christmas": {
+          "type": "message",
           "settings": {
-            "label": "USPS Ground Advantage & First-Class Mail",
-            "date": "2026-12-17"
-          }
-        },
-        "cutoff_priority": {
-          "type": "cutoff",
-          "settings": {
-            "label": "USPS Priority Mail",
-            "date": "2026-12-18"
-          }
-        },
-        "cutoff_express": {
-          "type": "cutoff",
-          "settings": {
-            "label": "USPS Priority Mail Express",
-            "date": "2026-12-19"
+            "text": "Order by Dec. 20th and get it by Christmas*",
+            "until": "2026-12-20"
           }
         }
       },
       "block_order": [
-        "cutoff_ground",
-        "cutoff_priority",
-        "cutoff_express"
+        "message_christmas"
       ],
       "settings": {
-        "title": "Get it by Christmas",
+        "title": "",
         "prefix": "Order by",
         "link": "",
         "background": "#1f3a1c",

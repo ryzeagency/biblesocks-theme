@@ -1,6 +1,8 @@
 {% comment %}
   Christmas delivery bar: "Get it by Christmas" order-by dates, one block per
-  shipping option, shown in a bar at the very top of the site.
+  shipping option, shown in a bar at the very top of the site. A "Message"
+  block shows its own line instead ("Order by Dec. 20th and get it by
+  Christmas*"), with an optional date after which it hides.
 
   Each option disappears the day after its order-by date (the visitor's own
   date), and the whole bar disappears once every date has passed, so it needs
@@ -69,7 +71,13 @@
         <span class="xmas-bar__title">{{ section.settings.title | escape }}</span>
       {%- endif -%}
       {%- for block in section.blocks -%}
-        {%- if block.settings.date != blank -%}
+        {%- if block.type == 'message' -%}
+          {%- if block.settings.text != blank -%}
+            <span class="xmas-bar__item"{% if block.settings.until != blank %} data-until="{{ block.settings.until | date: '%Y-%m-%d' }}"{% endif %} {{ block.shopify_attributes }}>
+              {{- block.settings.text | escape -}}
+            </span>
+          {%- endif -%}
+        {%- elsif block.settings.date != blank -%}
           <span class="xmas-bar__item" data-until="{{ block.settings.date | date: '%Y-%m-%d' }}" {{ block.shopify_attributes }}>
             {{ section.settings.prefix | escape }}
             <b>{{ block.settings.date | date: '%a, %b %-d' }}</b>
@@ -87,8 +95,9 @@
       var d = new Date();
       var today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
       var left = 0;
-      bar.querySelectorAll('[data-until]').forEach(function (item) {
-        if (item.getAttribute('data-until') < today) item.remove();
+      bar.querySelectorAll('.xmas-bar__item').forEach(function (item) {
+        var until = item.getAttribute('data-until');
+        if (until && until < today) item.remove();
         else left++;
       });
       if (!left) bar.hidden = true;
@@ -110,7 +119,7 @@
       "type": "text",
       "id": "title",
       "label": "Title",
-      "default": "Get it by Christmas"
+      "info": "e.g. Get it by Christmas. Leave empty for just the blocks' text."
     },
     {
       "type": "text",
@@ -167,6 +176,24 @@
           "label": "Order-by date",
           "info": "As YYYY-MM-DD, e.g. 2026-12-18. Shown as \"Fri, Dec 18\".",
           "default": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "type": "message",
+      "name": "Message",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Order by Dec. 20th and get it by Christmas*"
+        },
+        {
+          "type": "text",
+          "id": "until",
+          "label": "Show until",
+          "info": "Optional, as YYYY-MM-DD. The message hides the day after. Empty: it shows until you remove it."
         }
       ]
     }

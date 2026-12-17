@@ -166,6 +166,13 @@
             "show_gift_card_recipient": false
           }
         },
+        "sales_point_christmas": {
+          "type": "sales_point",
+          "settings": {
+            "icon": "truck",
+            "text": "Orders $100+ can receive orders by Christmas"
+          }
+        },
         "sales_point_YTJxiN": {
           "type": "sales_point",
           "settings": {
@@ -222,6 +229,7 @@
         "loox_reviews_loox_rating_qk3UVC",
         "sock_bundle",
         "buy_buttons",
+        "sales_point_christmas",
         "sales_point_YTJxiN",
         "sales_point_DRzxDD",
         "sales_point_dMy7Df",

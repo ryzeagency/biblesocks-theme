@@ -206,6 +206,13 @@
             "show_gift_card_recipient": false
           }
         },
+        "sales_point_christmas": {
+          "type": "sales_point",
+          "settings": {
+            "icon": "truck",
+            "text": "Orders $100+ can receive orders by Christmas"
+          }
+        },
         "description": {
           "type": "description",
           "settings": {
@@ -303,6 +310,7 @@
         "one_click_upsell_on_page_cYxHpY",
         "quantity_selector",
         "buy_buttons",
+        "sales_point_christmas",
         "sock_bundle",
         "description",
         "image_tab_Ee6dEi",

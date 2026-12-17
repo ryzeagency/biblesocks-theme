@@ -17,7 +17,7 @@
         "message_christmas": {
           "type": "message",
           "settings": {
-            "text": "Order by Dec. 20th and get it by Christmas*",
+            "text": "Order by Dec. 20th",
             "until": "2026-12-20"
           }
         }
@@ -26,9 +26,10 @@
         "message_christmas"
       ],
       "settings": {
-        "title": "",
+        "title": "Get it by Christmas",
         "prefix": "Order by",
         "link": "",
+        "us_only": true,
         "background": "#1f3a1c",
         "text_color": "#ffffff",
         "accent_color": "#ebb30b"
@@ -48,7 +49,9 @@
         "message_X68VQW"
       ],
       "name": "BS: Announcement Bar",
-      "settings": {}
+      "settings": {
+        "mobile_speed": 16
+      }
     },
     "header": {
       "type": "header",
